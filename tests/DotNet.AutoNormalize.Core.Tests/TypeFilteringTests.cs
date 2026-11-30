@@ -137,6 +137,18 @@ namespace DotNet.AutoNormalize.Core.Tests
             var options = new AutoNormalizeOptions();
             Assert.Throws<ArgumentNullException>(() => options.ShouldNormalizeType(null!));
         }
+
+        [Fact]
+        public void NamespaceRules_TrimWhitespaceAndTrailingDots()
+        {
+            var options = new AutoNormalizeOptions();
+            options.IncludedNamespaces.Add("  DotNet.AutoNormalize.Core.Tests.FilterFixtures.Requests.  ");
+            options.ExcludedNamespaces.Add("DotNet.AutoNormalize.Core.Tests.FilterFixtures.Requests.Legacy.");
+
+            Assert.True(options.ShouldNormalizeType(typeof(FilterFixtures.Requests.ActiveRequest)));
+            Assert.False(options.ShouldNormalizeType(typeof(FilterFixtures.Requests.Legacy.LegacyRequest)));
+            Assert.False(options.ShouldNormalizeType(typeof(FilterFixtures.Domain.CustomerEntity)));
+        }
     }
 }
 

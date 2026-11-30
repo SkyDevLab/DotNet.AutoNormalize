@@ -218,8 +218,14 @@ public sealed class AutoNormalizeOptions
                 continue;
             }
 
-            if (typeNamespace!.Equals(rule, StringComparison.Ordinal) ||
-                typeNamespace.StartsWith(rule + ".", StringComparison.Ordinal))
+            string normalizedRule = rule.Trim().TrimEnd('.');
+            if (normalizedRule.Length == 0)
+            {
+                continue;
+            }
+
+            if (typeNamespace!.Equals(normalizedRule, StringComparison.Ordinal) ||
+                typeNamespace.StartsWith(normalizedRule + ".", StringComparison.Ordinal))
             {
                 return true;
             }
