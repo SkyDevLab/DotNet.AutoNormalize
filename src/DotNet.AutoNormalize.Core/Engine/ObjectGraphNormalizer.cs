@@ -180,10 +180,7 @@ public sealed class ObjectGraphNormalizer
 
     private void NormalizeList(IList list, NormalizationContext context, HashSet<object> visited, int depth)
     {
-        if (list.IsReadOnly)
-        {
-            return;
-        }
+        bool isReadOnly = list.IsReadOnly;
 
         for (int i = 0; i < list.Count; i++)
         {
@@ -195,6 +192,11 @@ public sealed class ObjectGraphNormalizer
 
             if (item is string strItem)
             {
+                if (isReadOnly)
+                {
+                    continue;
+                }
+
                 string? normalized = _pipeline.Normalize(strItem, context);
                 if (!ReferenceEquals(strItem, normalized) && strItem != normalized)
                 {
@@ -210,10 +212,7 @@ public sealed class ObjectGraphNormalizer
 
     private void NormalizeDictionary(IDictionary dict, NormalizationContext context, HashSet<object> visited, int depth)
     {
-        if (dict.IsReadOnly)
-        {
-            return;
-        }
+        bool isReadOnly = dict.IsReadOnly;
 
         var keys = new ArrayList(dict.Keys);
         for (int i = 0; i < keys.Count; i++)
@@ -232,6 +231,11 @@ public sealed class ObjectGraphNormalizer
 
             if (val is string strVal)
             {
+                if (isReadOnly)
+                {
+                    continue;
+                }
+
                 string? normalized = _pipeline.Normalize(strVal, context);
                 if (!ReferenceEquals(strVal, normalized) && strVal != normalized)
                 {
