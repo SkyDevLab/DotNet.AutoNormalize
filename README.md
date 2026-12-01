@@ -6,9 +6,31 @@
 
 [![License](https://img.shields.io/badge/License-MIT-blue.svg)](https://github.com/SkyDevLab/DotNet.AutoNormalize/blob/main/LICENSE)
 [![Supported Frameworks](https://img.shields.io/badge/.NET-8.0%20%7C%209.0-purple.svg)](https://dotnet.microsoft.com/)
-[![NuGet Version](https://img.shields.io/badge/NuGet-1.1.1-004880.svg)](https://www.nuget.org/packages/AutoNormalize.Core/1.1.1)
+[![NuGet Version](https://img.shields.io/nuget/v/AutoNormalize.Core.svg)](https://www.nuget.org/packages/AutoNormalize.Core/)
+[![NuGet Downloads](https://img.shields.io/nuget/dt/AutoNormalize.Core.svg)](https://www.nuget.org/packages/AutoNormalize.Core/)
 [![Website](https://img.shields.io/badge/Website-Documentation%20%26%20Demo-8B5CF6.svg)](https://skydevlab.github.io/DotNet.AutoNormalize/)
 [![Zero Allocation](https://img.shields.io/badge/Clean%20String%20Allocation-0%20Bytes-success.svg)](https://github.com/SkyDevLab/DotNet.AutoNormalize/blob/main/docs/benchmark-report.md)
+
+---
+
+## ⚡ 30-Second Quickstart
+
+```bash
+# ASP.NET Core (Minimal APIs, MVC & System.Text.Json)
+dotnet add package AutoNormalize.AspNetCore
+
+# Or standalone engine only
+dotnet add package AutoNormalize.Core
+```
+
+```csharp
+// In Program.cs — normalizes JSON bodies, query strings, route params & form fields
+builder.Services.AddAutoNormalize();
+
+// Or standalone:
+var normalizer = new AutoNormalizer();
+normalizer.Normalize(dto); // Trims strings, converts "" / "   " -> null, applies Unicode Form C
+```
 
 ---
 
