@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using System.Collections.ObjectModel;
 using DotNet.AutoNormalize.Core.Engine;
 using Xunit;
 
@@ -147,5 +148,51 @@ public class ObjectGraphNormalizationTests
 
         Assert.Equal("Mutable Value", dto.NormalProperty);
         Assert.Equal("   Init-Only Value   ", dto.InitProperty);
+    }
+
+    [Fact]
+    public void Normalize_ReadOnlyCollectionOfComplexObjects_NormalizesElementsInPlace()
+    {
+        var normalizer = new AutoNormalizer();
+        var items = new ReadOnlyCollection<SimpleUserDto>(new List<SimpleUserDto>
+        {
+            new() { FirstName = "  Alice  ", LastName = "  Smith  ", EmptyBio = "   " }
+        });
+
+        normalizer.Normalize(items);
+
+        Assert.Equal("Alice", items[0].FirstName);
+        Assert.Equal("Smith", items[0].LastName);
+        Assert.Null(items[0].EmptyBio);
+    }
+
+    [Fact]
+    public void Normalize_ReadOnlyDictionaryOfComplexObjects_NormalizesValuesInPlace()
+    {
+        var normalizer = new AutoNormalizer();
+        var dict = new ReadOnlyDictionary<string, SimpleUserDto>(new Dictionary<string, SimpleUserDto>
+        {
+            ["lead"] = new() { FirstName = "  Bob  ", LastName = "  Jones  ", EmptyBio = "" }
+        });
+
+        normalizer.Normalize(dict);
+
+        Assert.Equal("Bob", dict["lead"].FirstName);
+        Assert.Equal("Jones", dict["lead"].LastName);
+        Assert.Null(dict["lead"].EmptyBio);
+    }
+
+    [Fact]
+    public void Normalize_ReadOnlyStringCollections_DoesNotThrowAndPreservesElements()
+    {
+        var normalizer = new AutoNormalizer();
+        var list = new ReadOnlyCollection<string>(new List<string> { "  alpha  " });
+        var dict = new ReadOnlyDictionary<string, string>(new Dictionary<string, string> { ["k"] = "  beta  " });
+
+        normalizer.Normalize(list);
+        normalizer.Normalize(dict);
+
+        Assert.Equal("  alpha  ", list[0]);
+        Assert.Equal("  beta  ", dict["k"]);
     }
 }
