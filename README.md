@@ -4,6 +4,7 @@
 
 > **Consistent, configurable, safe-by-default input normalization for modern .NET applications.**
 
+[![CI](https://github.com/SkyDevLab/DotNet.AutoNormalize/actions/workflows/ci.yml/badge.svg)](https://github.com/SkyDevLab/DotNet.AutoNormalize/actions/workflows/ci.yml)
 [![License](https://img.shields.io/badge/License-MIT-blue.svg)](https://github.com/SkyDevLab/DotNet.AutoNormalize/blob/main/LICENSE)
 [![Supported Frameworks](https://img.shields.io/badge/.NET-8.0%20%7C%209.0-purple.svg)](https://dotnet.microsoft.com/)
 [![NuGet Version](https://img.shields.io/nuget/v/AutoNormalize.Core.svg)](https://www.nuget.org/packages/AutoNormalize.Core/)
@@ -238,6 +239,26 @@ public class EmployeeRecord
 
     public string Password { get; set; } = string.Empty; // Protected by sensitive name heuristic
 }
+```
+
+### Scope Filtering (Namespaces, Types, Assemblies, & Predicates)
+
+Control normalization globally or target specific namespaces, types, or assemblies via `AutoNormalizeOptions`:
+
+```csharp
+builder.Services.AddAutoNormalize(options =>
+{
+    // Include only specific namespaces (leave empty for global normalization)
+    options.IncludedNamespaces.Add("MyApp.Api.Requests");
+
+    // Exclusions always take precedence over inclusions
+    options.ExcludedNamespaces.Add("MyApp.Api.Requests.Legacy");
+    options.ExcludedTypes.Add(typeof(WebhookRawPayload));
+    options.ExcludedAssemblies.Add(typeof(ThirdPartyModel).Assembly);
+
+    // Optional predicate escape hatch
+    options.TypeFilter = type => !type.Name.EndsWith("RawDto", StringComparison.Ordinal);
+});
 ```
 
 ---

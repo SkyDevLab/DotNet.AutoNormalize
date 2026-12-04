@@ -4,6 +4,23 @@ All notable changes to DotNet.AutoNormalize will be documented in this file.
 
 The format is based on Keep a Changelog, and this project adheres to Semantic Versioning.
 
+## [1.1.1] - 2026-11-30
+
+### Fixed
+- **DotNet.AutoNormalize.Core**: Trimmed whitespace and trailing dots on `IncludedNamespaces` / `ExcludedNamespaces` rules so values like `"MyApp.Requests."` match cleanly.
+
+### Documentation
+- Updated NuGet README badges and website references.
+
+## [1.1.0] - 2026-11-27
+
+### Added
+- **Scope Filtering (`AutoNormalizeOptions`)**:
+  - `IncludedNamespaces`, `ExcludedNamespaces` (dot-bounded prefix matching, exclude wins over include).
+  - `IncludedTypes`, `ExcludedTypes`, `IncludedAssemblies`, `ExcludedAssemblies`.
+  - `TypeFilter` (`Func<Type, bool>?`) predicate hook.
+  - `ShouldNormalizeType(Type)` integrated into metadata caching (`ObjectGraphNormalizer`, `System.Text.Json`, EF Core) and `AutoNormalizeModelBinderProvider` (ASP.NET Core MVC).
+
 ## [1.0.0] - 2026-11-21
 
 ### General Availability (GA) Release
