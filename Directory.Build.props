@@ -17,8 +17,8 @@
     <RepositoryType>git</RepositoryType>
     <PackageReadmeFile>README.md</PackageReadmeFile>
     <PackageIcon>icon.png</PackageIcon>
-    <VersionPrefix>1.1.1</VersionPrefix>
-    <!-- 1.1.1: Scope Filtering Trailing-Dot Fix & Docs -->
+    <VersionPrefix>1.1.2</VersionPrefix>
+    <!-- 1.1.2: NuGet README & OSS Docs Update -->
 
     <!-- Source Link & Symbols -->
     <PublishRepositoryUrl>true</PublishRepositoryUrl>

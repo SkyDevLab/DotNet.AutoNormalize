@@ -4,6 +4,12 @@ All notable changes to DotNet.AutoNormalize will be documented in this file.
 
 The format is based on Keep a Changelog, and this project adheres to Semantic Versioning.
 
+## [1.1.2] - 2026-12-05
+
+### Documentation & OSS
+- Updated NuGet `README.md` with Scope Filtering documentation, 30-second quickstart, and live CI/NuGet badges.
+- Added `DotNet.AutoNormalize.Json.Tests` (`net8.0` & `net9.0`), Dependabot, CodeQL, Codespaces, and `CODE_OF_CONDUCT.md`.
+
 ## [1.1.1] - 2026-11-30
 
 ### Fixed
