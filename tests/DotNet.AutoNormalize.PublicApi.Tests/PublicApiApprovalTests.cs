@@ -82,6 +82,13 @@ public class PublicApiApprovalTests
         Assert.NotNull(optionsType.GetProperty("TypeFilter"));
         Assert.NotNull(optionsType.GetMethod("AddNormalizer", [typeof(IStringNormalizer)]));
         Assert.NotNull(optionsType.GetMethod("ShouldNormalizeType", [typeof(Type)]));
+        Assert.NotNull(optionsType.GetMethod("IncludeNamespace", [typeof(string)]));
+        Assert.NotNull(optionsType.GetMethod("ExcludeNamespace", [typeof(string)]));
+        Assert.NotNull(optionsType.GetMethod("IncludeType"));
+        Assert.NotNull(optionsType.GetMethod("ExcludeType"));
+        Assert.NotNull(optionsType.GetMethod("IncludeAssembly", [typeof(Assembly)]));
+        Assert.NotNull(optionsType.GetMethod("ExcludeAssembly", [typeof(Assembly)]));
+        Assert.NotNull(optionsType.GetMethod("WithTypeFilter", [typeof(Func<Type, bool>)]));
 
         // Verify AutoNormalizer implements IAutoNormalizer
         Assert.True(typeof(IAutoNormalizer).IsAssignableFrom(typeof(AutoNormalizer)));

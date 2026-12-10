@@ -4,6 +4,12 @@ All notable changes to DotNet.AutoNormalize will be documented in this file.
 
 The format is based on Keep a Changelog, and this project adheres to Semantic Versioning.
 
+## [1.2.0] - 2026-12-10
+
+### Added
+- **Fluent Scope-Filter Helpers (`AutoNormalizeOptions`)**: Added `IncludeNamespace`, `ExcludeNamespace`, `IncludeType<T>`, `ExcludeType<T>`, `IncludeAssembly`, `ExcludeAssembly`, and `WithTypeFilter` for fluent chaining.
+- **Minimal API Endpoint Opt-Out**: Added `AttributeTargets.Method` to `[DoNotNormalize]` and updated `AutoNormalizeEndpointFilter` to skip argument normalization when `DoNotNormalizeAttribute` is present in endpoint metadata.
+
 ## [1.1.2] - 2026-12-05
 
 ### Documentation & OSS

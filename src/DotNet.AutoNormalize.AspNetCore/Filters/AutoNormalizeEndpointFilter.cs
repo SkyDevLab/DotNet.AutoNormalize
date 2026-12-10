@@ -36,6 +36,11 @@ public sealed class AutoNormalizeEndpointFilter : IEndpointFilter
     {
         if (context is null) throw new ArgumentNullException(nameof(context));
 
+        if (context.HttpContext.GetEndpoint()?.Metadata.GetMetadata<DoNotNormalizeAttribute>() is not null)
+        {
+            return await next(context).ConfigureAwait(false);
+        }
+
         var arguments = context.Arguments;
         for (int i = 0; i < arguments.Count; i++)
         {

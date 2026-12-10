@@ -250,6 +250,99 @@ public sealed class AutoNormalizeOptions
     }
 
     /// <summary>
+    /// Adds a namespace prefix to <see cref="IncludedNamespaces"/>.
+    /// </summary>
+    /// <param name="namespacePrefix">The namespace prefix to include.</param>
+    /// <returns>This options instance for fluent chaining.</returns>
+    public AutoNormalizeOptions IncludeNamespace(string namespacePrefix)
+    {
+        if (string.IsNullOrWhiteSpace(namespacePrefix))
+        {
+            throw new ArgumentException("Namespace prefix cannot be null or whitespace.", nameof(namespacePrefix));
+        }
+        IncludedNamespaces.Add(namespacePrefix);
+        return this;
+    }
+
+    /// <summary>
+    /// Adds a namespace prefix to <see cref="ExcludedNamespaces"/>.
+    /// </summary>
+    /// <param name="namespacePrefix">The namespace prefix to exclude.</param>
+    /// <returns>This options instance for fluent chaining.</returns>
+    public AutoNormalizeOptions ExcludeNamespace(string namespacePrefix)
+    {
+        if (string.IsNullOrWhiteSpace(namespacePrefix))
+        {
+            throw new ArgumentException("Namespace prefix cannot be null or whitespace.", nameof(namespacePrefix));
+        }
+        ExcludedNamespaces.Add(namespacePrefix);
+        return this;
+    }
+
+    /// <summary>
+    /// Adds <typeparamref name="T"/> to <see cref="IncludedTypes"/>.
+    /// </summary>
+    /// <typeparam name="T">The type to include.</typeparam>
+    /// <returns>This options instance for fluent chaining.</returns>
+    public AutoNormalizeOptions IncludeType<T>()
+    {
+        IncludedTypes.Add(typeof(T));
+        return this;
+    }
+
+    /// <summary>
+    /// Adds <typeparamref name="T"/> to <see cref="ExcludedTypes"/>.
+    /// </summary>
+    /// <typeparam name="T">The type to exclude.</typeparam>
+    /// <returns>This options instance for fluent chaining.</returns>
+    public AutoNormalizeOptions ExcludeType<T>()
+    {
+        ExcludedTypes.Add(typeof(T));
+        return this;
+    }
+
+    /// <summary>
+    /// Adds an assembly to <see cref="IncludedAssemblies"/>.
+    /// </summary>
+    /// <param name="assembly">The assembly to include.</param>
+    /// <returns>This options instance for fluent chaining.</returns>
+    public AutoNormalizeOptions IncludeAssembly(Assembly assembly)
+    {
+        if (assembly is null)
+        {
+            throw new ArgumentNullException(nameof(assembly));
+        }
+        IncludedAssemblies.Add(assembly);
+        return this;
+    }
+
+    /// <summary>
+    /// Adds an assembly to <see cref="ExcludedAssemblies"/>.
+    /// </summary>
+    /// <param name="assembly">The assembly to exclude.</param>
+    /// <returns>This options instance for fluent chaining.</returns>
+    public AutoNormalizeOptions ExcludeAssembly(Assembly assembly)
+    {
+        if (assembly is null)
+        {
+            throw new ArgumentNullException(nameof(assembly));
+        }
+        ExcludedAssemblies.Add(assembly);
+        return this;
+    }
+
+    /// <summary>
+    /// Configures the <see cref="TypeFilter"/> predicate.
+    /// </summary>
+    /// <param name="filter">The predicate used to determine type eligibility.</param>
+    /// <returns>This options instance for fluent chaining.</returns>
+    public AutoNormalizeOptions WithTypeFilter(Func<Type, bool> filter)
+    {
+        TypeFilter = filter ?? throw new ArgumentNullException(nameof(filter));
+        return this;
+    }
+
+    /// <summary>
     /// Validates the configuration state of this options instance.
     /// </summary>
     public void Validate()

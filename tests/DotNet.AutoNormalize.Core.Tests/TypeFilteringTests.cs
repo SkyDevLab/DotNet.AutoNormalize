@@ -149,6 +149,23 @@ namespace DotNet.AutoNormalize.Core.Tests
             Assert.False(options.ShouldNormalizeType(typeof(FilterFixtures.Requests.Legacy.LegacyRequest)));
             Assert.False(options.ShouldNormalizeType(typeof(FilterFixtures.Domain.CustomerEntity)));
         }
+
+        [Fact]
+        public void FluentScopeFilterHelpers_ChainAndFilterProperly()
+        {
+            var options = new AutoNormalizeOptions()
+                .IncludeNamespace("DotNet.AutoNormalize.Core.Tests.FilterFixtures.Requests")
+                .ExcludeNamespace("DotNet.AutoNormalize.Core.Tests.FilterFixtures.Requests.Legacy")
+                .IncludeType<FilterFixtures.Domain.CustomerEntity>()
+                .ExcludeType<FilterFixtures.Requests.ActiveRequest>()
+                .WithTypeFilter(t => !t.Name.Contains("Deep"));
+
+            Assert.False(options.ShouldNormalizeType(typeof(FilterFixtures.Requests.ActiveRequest)));
+            Assert.True(options.ShouldNormalizeType(typeof(FilterFixtures.Requests.V2.V2Request)));
+            Assert.False(options.ShouldNormalizeType(typeof(FilterFixtures.Requests.Legacy.LegacyRequest)));
+            Assert.True(options.ShouldNormalizeType(typeof(FilterFixtures.Domain.CustomerEntity)));
+            Assert.False(options.ShouldNormalizeType(typeof(FilterFixtures.Domain.OrderEntity)));
+        }
     }
 }
 

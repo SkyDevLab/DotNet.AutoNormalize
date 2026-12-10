@@ -17,8 +17,8 @@
     <RepositoryType>git</RepositoryType>
     <PackageReadmeFile>README.md</PackageReadmeFile>
     <PackageIcon>icon.png</PackageIcon>
-    <VersionPrefix>1.1.2</VersionPrefix>
-    <!-- 1.1.2: NuGet README & OSS Docs Update -->
+    <VersionPrefix>1.2.0</VersionPrefix>
+    <!-- 1.2.0: Fluent Scope Helpers & Endpoint Opt-Out -->
 
     <!-- Source Link & Symbols -->
     <PublishRepositoryUrl>true</PublishRepositoryUrl>

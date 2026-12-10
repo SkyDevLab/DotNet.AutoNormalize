@@ -1,7 +1,13 @@
+using System.Collections.Generic;
 using System.Text.Json;
+using System.Threading.Tasks;
+using DotNet.AutoNormalize.Abstractions;
+using DotNet.AutoNormalize.AspNetCore.Filters;
 using DotNet.AutoNormalize.AspNetCore.ModelBinding;
 using DotNet.AutoNormalize.Core;
+using DotNet.AutoNormalize.Core.Engine;
 using DotNet.AutoNormalize.Json.Extensions;
+using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc.ModelBinding;
 using Microsoft.AspNetCore.Mvc.ModelBinding.Metadata;
 using Xunit;
@@ -50,6 +56,43 @@ namespace DotNet.AutoNormalize.AspNetCore.Tests
 
             Assert.Null(provider.GetBinder(new StubModelBinderProviderContext(excludedPropMeta)));
             Assert.NotNull(provider.GetBinder(new StubModelBinderProviderContext(includedPropMeta)));
+        }
+
+        [Fact]
+        public async Task EndpointFilter_SkipsNormalizationWhenEndpointHasDoNotNormalizeMetadata()
+        {
+            var normalizer = new AutoNormalizer();
+            var filter = new AutoNormalizeEndpointFilter(normalizer);
+
+            var httpContext = new DefaultHttpContext();
+            httpContext.SetEndpoint(new Endpoint(
+                _ => Task.CompletedTask,
+                new EndpointMetadataCollection(new DoNotNormalizeAttribute()),
+                "RawEndpoint"));
+
+            var invocationContext = new StubEndpointFilterInvocationContext(httpContext, "  raw-input  ");
+            string? observed = null;
+
+            await filter.InvokeAsync(invocationContext, ctx =>
+            {
+                observed = ctx.GetArgument<string>(0);
+                return ValueTask.FromResult<object?>(observed);
+            });
+
+            Assert.Equal("  raw-input  ", observed);
+        }
+
+        private sealed class StubEndpointFilterInvocationContext : EndpointFilterInvocationContext
+        {
+            public StubEndpointFilterInvocationContext(HttpContext httpContext, params object?[] args)
+            {
+                HttpContext = httpContext;
+                Arguments = new List<object?>(args);
+            }
+
+            public override HttpContext HttpContext { get; }
+            public override IList<object?> Arguments { get; }
+            public override T GetArgument<T>(int index) => (T)Arguments[index]!;
         }
 
         private sealed class StubModelBinderProviderContext : ModelBinderProviderContext
